@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDFlah — PDF to EPUB and Kindle KFX</title>
+<meta name="description" content="Desktop app for macOS, Windows and Linux that converts PDF books to EPUB and Kindle KFX, with on-device Surya OCR for Myanmar and English.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://pdflah.myanmars.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFlah">
+<meta property="og:url" content="https://pdflah.myanmars.app/">
+<meta property="og:title" content="PDFlah — PDF to EPUB and Kindle KFX">
+<meta property="og:description" content="Desktop app for macOS, Windows and Linux that converts PDF books to EPUB and Kindle KFX, with on-device OCR for Myanmar and English.">
+<meta property="og:image" content="https://pdflah.myanmars.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PDFlah: PDF books to EPUB and Kindle KFX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDFlah — PDF to EPUB and Kindle KFX">
+<meta name="twitter:description" content="Desktop app for macOS, Windows and Linux that converts PDF books to EPUB and Kindle KFX, with on-device OCR for Myanmar and English.">
+<meta name="twitter:image" content="https://pdflah.myanmars.app/og-image.png">
+<meta name="twitter:image:alt" content="PDFlah: PDF books to EPUB and Kindle KFX">
+<style>
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", "Myanmar Text", "Noto Sans Myanmar", sans-serif; color: #1d2433; background: #fff; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px; }
+  header { text-align: center; }
+  header img { width: 96px; height: 96px; border-radius: 22px; }
+  h1 { margin: 12px 0 4px; font-size: 36px; }
+  .tagline { margin: 0; color: #555e70; }
+  .my { color: #555e70; line-height: 1.9; }
+  h2 { font-size: 22px; margin: 40px 0 8px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .dl { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 24px 0 0; }
+  .dl a { padding: 10px 18px; border-radius: 8px; background: #2f4fbf; color: #fff; text-decoration: none; font-weight: 600; }
+  .dl a:hover { background: #24409e; }
+  .small { font-size: 14px; color: #555e70; }
+  a { color: #2f4fbf; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e3e6ec; font-size: 14px; color: #555e70; text-align: center; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #12161f; color: #e6e9f0; }
+    .tagline, .my, .small, footer { color: #a3abbd; }
+    a { color: #8aa2ff; }
+    footer { border-color: #2a3040; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="PDFlah logo" width="96" height="96">
+    <h1>PDFlah</h1>
+    <p class="tagline">Turn PDF books into EPUB and Kindle KFX.</p>
+    <p class="my" lang="my">PDF စာအုပ်များကို EPUB နှင့် Kindle KFX အဖြစ် ပြောင်းပေးသည်။</p>
+    <div class="dl">
+      <a href="downloads/PDFlah-0.3.2-macos-arm64.dmg">Download for macOS</a>
+      <a href="downloads/PDFlah-0.3.2-windows-amd64-setup.exe">Download for Windows</a>
+      <a href="#download">Download for Linux</a>
+    </div>
+  </header>
+
+  <h2>Features</h2>
+  <ul>
+    <li><b>PDF to EPUB 3</b>: table of contents, page list, and an optional embedded Myanmar font.</li>
+    <li><b>PDF to Kindle KFX</b>: ready to copy to your Kindle.</li>
+    <li><b>OCR</b> for scanned pages, using the Surya OCR model.</li>
+    <li><b>OCR languages</b>: Myanmar (Burmese) and English.</li>
+    <li>Uses the PDF's own text when it has a good text layer.</li>
+    <li>Shows the original page and the result side by side, so you can fix mistakes.</li>
+    <li>Works offline. Your books never leave your computer.</li>
+  </ul>
+
+  <h2 id="download">Download</h2>
+  <p class="small">Version 0.3.2</p>
+  <ul>
+    <li><b>macOS</b> (Apple Silicon, M1 or later, macOS 12+): <a href="downloads/PDFlah-0.3.2-macos-arm64.dmg">PDFlah-0.3.2-macos-arm64.dmg</a> (63 MB)</li>
+    <li><b>Windows</b> (Windows 10/11, 64-bit): <a href="downloads/PDFlah-0.3.2-windows-amd64-setup.exe">PDFlah-0.3.2-windows-amd64-setup.exe</a> (22 MB)</li>
+    <li><b>Linux</b> (Ubuntu 22.04 or newer):
+      <ul>
+        <li>x86_64 / amd64: <a href="downloads/pdflah_0.3.2_amd64.deb">.deb</a> (29 MB) · <a href="downloads/PDFlah-0.3.2-x86_64.AppImage">.AppImage</a> (42 MB)</li>
+        <li>ARM64 / aarch64: <a href="downloads/pdflah_0.3.2_arm64.deb">.deb</a> (21 MB) · <a href="downloads/PDFlah-0.3.2-aarch64.AppImage">.AppImage</a> (28 MB)</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small">16 GB RAM recommended (8 GB minimum). On first use the app downloads the OCR model once (about 840 MB). On Windows and Linux, a graphics card with Vulkan makes OCR much faster.</p>
+  <p class="small">Older versions are on <a href="https://github.com/saturngod/pdflah_v2/releases">GitHub Releases</a>.</p>
+
+  <footer>
+    PDFlah · <a href="https://github.com/saturngod/pdflah_v2">GitHub</a>
+  </footer>
+</main>
+</body>
+</html>
