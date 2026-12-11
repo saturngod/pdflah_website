@@ -3,98 +3,394 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDFlah — PDF to EPUB and Kindle KFX</title>
-<meta name="description" content="Desktop app for macOS, Windows and Linux that converts PDF books to EPUB and Kindle KFX, with on-device Surya OCR for Myanmar and English.">
-<link rel="icon" type="image/png" href="favicon.png">
+<title>PDFlah — Convert PDF to EPUB &amp; Kindle KFX with Myanmar OCR</title>
+<meta name="description" content="Free desktop app for macOS, Windows and Linux that converts PDF books to EPUB 3 and Kindle KFX, with fast on-device Surya OCR for Myanmar and English. Works offline.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1e3aa8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1020">
+<meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://pdflah.myanmars.app/">
+<link rel="icon" href="favicon.ico" sizes="32x32 16x16">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="PDFlah">
 <meta property="og:url" content="https://pdflah.myanmars.app/">
 <meta property="og:title" content="PDFlah — PDF to EPUB and Kindle KFX">
-<meta property="og:description" content="Desktop app for macOS, Windows and Linux that converts PDF books to EPUB and Kindle KFX, with on-device OCR for Myanmar and English.">
-<meta property="og:image" content="https://pdflah.myanmars.app/og-image.png">
+<meta property="og:description" content="Convert PDF books to EPUB 3 and Kindle KFX on macOS, Windows and Linux, with on-device OCR for Myanmar and English. Free and fully offline.">
+<meta property="og:image" content="https://pdflah.myanmars.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PDFlah: PDF books to EPUB and Kindle KFX">
+<meta property="og:image:alt" content="PDFlah — turn PDF books into EPUB and Kindle KFX, with Myanmar OCR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PDFlah — PDF to EPUB and Kindle KFX">
-<meta name="twitter:description" content="Desktop app for macOS, Windows and Linux that converts PDF books to EPUB and Kindle KFX, with on-device OCR for Myanmar and English.">
-<meta name="twitter:image" content="https://pdflah.myanmars.app/og-image.png">
-<meta name="twitter:image:alt" content="PDFlah: PDF books to EPUB and Kindle KFX">
+<meta name="twitter:description" content="Desktop app for macOS, Windows and Linux that converts PDF books to EPUB 3 and Kindle KFX, with on-device OCR for Myanmar and English.">
+<meta name="twitter:image" content="https://pdflah.myanmars.app/og-image.jpg">
+<meta name="twitter:image:alt" content="PDFlah — turn PDF books into EPUB and Kindle KFX, with Myanmar OCR">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","@id":"https://pdflah.myanmars.app/#app","name":"PDFlah","url":"https://pdflah.myanmars.app/","description":"Desktop app that converts PDF books to EPUB 3 and Kindle KFX, with on-device Surya OCR for Myanmar and English.","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 12+, Windows 10/11, Linux (Ubuntu 22.04+)","softwareVersion":"0.4.5","datePublished":"2026-12-10","image":"https://pdflah.myanmars.app/og-image.jpg","inLanguage":["en","my"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://pdflah.myanmars.app/#download"},"downloadUrl":"https://pdflah.myanmars.app/downloads/PDFlah-0.4.5-macos-arm64.dmg"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is PDFlah free?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDFlah is free to download for macOS, Windows and Linux, with no account and no subscription."}},
+{"@type":"Question","name":"Does PDFlah work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Conversion and OCR run entirely on your computer. Your books never leave your device. The only download is the OCR model, fetched once on first use (about 840 MB)."}},
+{"@type":"Question","name":"Which languages does the OCR support?","acceptedAnswer":{"@type":"Answer","text":"Myanmar (Burmese) and English, using the Surya OCR model. If a PDF already has a good text layer, PDFlah uses that text directly instead of OCR."}},
+{"@type":"Question","name":"What are the system requirements?","acceptedAnswer":{"@type":"Answer","text":"macOS 12 or later on Apple Silicon (M1 or newer), Windows 10 or 11 (64-bit), or Ubuntu 22.04 or newer on Linux. 16 GB of RAM is recommended (8 GB minimum). On Windows and Linux, a graphics card with Vulkan makes OCR much faster."}},
+{"@type":"Question","name":"Can I send the result to my Kindle?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDFlah exports Kindle KFX files that are ready to copy to your Kindle, as well as EPUB 3 files with a table of contents and page list for other e-readers and apps."}}
+]}]}
+</script>
 <style>
-  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", "Myanmar Text", "Noto Sans Myanmar", sans-serif; color: #1d2433; background: #fff; }
-  main { max-width: 680px; margin: 0 auto; padding: 48px 20px; }
-  header { text-align: center; }
-  header img { width: 96px; height: 96px; border-radius: 22px; }
-  h1 { margin: 12px 0 4px; font-size: 36px; }
-  .tagline { margin: 0; color: #555e70; }
-  .my { color: #555e70; line-height: 1.9; }
-  h2 { font-size: 22px; margin: 40px 0 8px; }
-  ul { padding-left: 20px; }
-  li { margin: 4px 0; }
-  .dl { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 24px 0 0; }
-  .dl a { padding: 10px 18px; border-radius: 8px; background: #2f4fbf; color: #fff; text-decoration: none; font-weight: 600; }
-  .dl a:hover { background: #24409e; }
-  .small { font-size: 14px; color: #555e70; }
-  a { color: #2f4fbf; }
-  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #e3e6ec; font-size: 14px; color: #555e70; text-align: center; }
-  @media (prefers-color-scheme: dark) {
-    body { background: #12161f; color: #e6e9f0; }
-    .tagline, .my, .small, footer { color: #a3abbd; }
-    a { color: #8aa2ff; }
-    footer { border-color: #2a3040; }
+:root{
+  --blue:#2949c6; --blue-hover:#1f3aa5; --blue-soft:#e8edfd;
+  --ink:#141a2b; --muted:#4d576e; --bg:#fff; --surface:#f5f7fc; --line:#dde3f0;
+  --focus:#7a93ff; --radius:14px;
+  --grad:linear-gradient(135deg,#16297a 0%,#2543bc 55%,#3d5fe0 100%);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#e8ecf6; --muted:#a7b0c4; --bg:#0c1120; --surface:#131a2e; --line:#26304d;
+    --blue:#5b7cf0; --blue-hover:#7591f5; --blue-soft:#1a2340; --focus:#9db1ff;
+    --grad:linear-gradient(135deg,#0d1a52 0%,#1a31a0 55%,#2b49c4 100%);
+    color-scheme:dark;
   }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+body{margin:0;font:16.5px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Myanmar",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bg);padding:10px 16px;z-index:10;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Header */
+.site-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px;display:block}
+.site-nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.site-nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:550;padding:8px 10px;border-radius:8px}
+.site-nav a:hover{color:var(--ink);background:var(--surface)}
+.site-nav a.btn{color:#fff;background:var(--blue);padding:9px 16px}
+.site-nav a.btn:hover{background:var(--blue-hover);color:#fff}
+@media(max-width:560px){.site-nav a:not(.btn){display:none}}
+/* Hero */
+.hero{background:var(--grad);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;padding-top:56px;padding-bottom:56px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:40px;padding-bottom:44px}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:600;letter-spacing:.02em}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:18px 0 12px;letter-spacing:-.015em;text-wrap:balance}
+.hero .lede{font-size:clamp(17px,2.4vw,20px);color:#d5ddff;margin:0 0 6px;max-width:34em}
+.hero .my{color:#bcccff;margin:0 0 26px;font-size:17px;line-height:1.9}
+@media(max-width:760px){.hero .lede,.hero .my{margin-left:auto;margin-right:auto}}
+.hero-icon{justify-self:center}
+.hero-icon img{width:188px;height:188px;border-radius:42px;box-shadow:0 24px 60px rgba(4,8,40,.45);display:block}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.hero-ctas{justify-content:center}}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:650;font-size:16px;text-decoration:none;transition:background .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:#fff;color:#1d369f}
+.btn-primary:hover{background:#e6ebff}
+.btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.os-note{font-size:14px;color:#bcccff;margin:12px 0 0}
+.checks{display:flex;gap:18px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;font-size:14.5px;color:#d5ddff;font-weight:550}
+@media(max-width:760px){.checks{justify-content:center}}
+.checks li{display:flex;gap:7px;align-items:center}
+.checks svg{flex:none}
+/* Sections */
+section{padding:56px 0 8px;scroll-margin-top:72px}
+.cta{scroll-margin-top:72px}
+section h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.01em;margin:0 0 8px;text-align:center}
+.section-sub{text-align:center;color:var(--muted);max-width:38em;margin:0 auto 34px}
+/* Features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{margin:14px 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.icon-chip{width:44px;height:44px;border-radius:12px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;color:var(--blue)}
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{display:flex;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .num{counter-increment:step;flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.step .num::before{content:counter(step)}
+.step h3{margin:4px 0 5px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+/* Downloads */
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+@media(max-width:860px){.dl-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+.platform{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px 24px;position:relative}
+.platform.mine{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.badge{position:absolute;top:-12px;left:20px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:999px;display:none}
+.platform.mine .badge{display:block}
+.platform h3{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:10px}
+.platform .req{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.spec{list-style:none;margin:0 0 20px;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:7px;font-size:14.5px}
+.spec li{display:flex;justify-content:space-between;gap:12px}
+.spec .k{color:var(--muted)}
+.spec .v{font-weight:600}
+.platform .btn{justify-content:center;margin-top:auto}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-hover)}
+.btn-outline{border:1.5px solid var(--line);color:var(--ink);background:var(--bg)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.linux-links{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px;font-size:15px}
+.linux-links li{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.linux-links .size{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.linux-links a{font-weight:600;text-decoration:none}
+.linux-links a:hover{text-decoration:underline}
+.checksums{margin-top:18px;font-size:13.5px;color:var(--muted)}
+.checksums summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.checksums code{display:block;font:12px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;margin-top:8px;color:var(--muted)}
+.note-box{margin-top:22px;background:var(--blue-soft);border-radius:var(--radius);padding:18px 22px;font-size:15px;color:var(--ink)}
+.note-box p{margin:4px 0}
+/* FAQ */
+.faq{max-width:760px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--bg)}
+.faq summary{cursor:pointer;font-weight:600;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;font-weight:400;color:var(--muted);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--muted)}
+/* Support CTA */
+.cta{background:var(--grad);border-radius:22px;color:#fff;text-align:center;padding:44px 28px;margin-top:56px}
+.cta h2{margin-bottom:10px}
+.cta p{color:#d5ddff;margin:0 auto 24px;max-width:32em}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* Footer */
+footer{border-top:1px solid var(--line);margin-top:64px;padding:34px 0 44px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+footer nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+footer nav a{color:var(--muted);text-decoration:none}
+footer nav a:hover{color:var(--ink)}
+footer p{margin:0;max-width:44em}
+@media print{.site-header,.hero-ctas,.cta .row{display:none}.hero{background:#fff;color:#000}.hero .lede,.hero .my,.checks,.os-note{color:#333}}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img src="icon.png" alt="PDFlah logo" width="96" height="96">
-    <h1>PDFlah</h1>
-    <p class="tagline">Turn PDF books into EPUB and Kindle KFX.</p>
-    <p class="my" lang="my">PDF စာအုပ်များကို EPUB နှင့် Kindle KFX အဖြစ် ပြောင်းပေးသည်။</p>
-    <div class="dl">
-      <a href="downloads/PDFlah-0.4.5-macos-arm64.dmg">Download for macOS</a>
-      <a href="downloads/PDFlah-0.4.5-windows-amd64-setup.exe">Download for Windows</a>
-      <a href="#download">Download for Linux</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="icon.png" alt="" width="32" height="32">
+      PDFlah
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="#support">Support</a>
+      <a class="btn" href="#download">Get PDFlah</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Free desktop app · macOS · Windows · Linux</span>
+        <h1>Turn PDF books into EPUB &amp; Kindle KFX</h1>
+        <p class="lede">Convert scanned and text PDFs into clean, reflowable ebooks — with fast on-device OCR in Myanmar and English. No account, no uploads, works fully offline.</p>
+        <p class="my" lang="my">PDF စာအုပ်များကို EPUB နှင့် Kindle KFX အဖြစ်ပြောင်းပြီး မြန်မာလို OCR ဖြင့် စာဖတ်ပါ။</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" id="os-download" href="#download">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M3 19h18"/></svg>
+            <span id="os-label">Download PDFlah</span>
+          </a>
+          <a class="btn btn-ghost" href="#download">All platforms &amp; formats</a>
+        </div>
+        <p class="os-note" id="os-note">Version 0.4.5 · Free · Windows, macOS and Linux installers below</p>
+        <ul class="checks">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Works offline</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Myanmar &amp; English OCR</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>Your books never leave your computer</li>
+        </ul>
+      </div>
+      <div class="hero-icon" aria-hidden="true">
+        <picture>
+          <source srcset="icon.webp" type="image/webp">
+          <img src="icon.png" alt="" width="188" height="188" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <h2>Features</h2>
-  <ul>
-    <li><b>PDF to EPUB 3</b>: table of contents, page list, and an optional embedded Myanmar font.</li>
-    <li><b>PDF to Kindle KFX</b>: ready to copy to your Kindle.</li>
-    <li><b>OCR</b> for scanned pages, using the Surya OCR model.</li>
-    <li><b>OCR languages</b>: Myanmar (Burmese) and English.</li>
-    <li>Uses the PDF's own text when it has a good text layer.</li>
-    <li>Shows the original page and the result side by side, so you can fix mistakes.</li>
-    <li>Works offline. Your books never leave your computer.</li>
-  </ul>
+  <div class="wrap">
+    <section id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Everything you need to read PDFs on an e-reader</h2>
+      <p class="section-sub">Built for scanned Myanmar books and ordinary PDFs alike — PDFlah reads the page, rebuilds the book, and exports it ready to read.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon-chip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+          <h3>PDF to EPUB 3</h3>
+          <p>Table of contents, page list, and an optional embedded Myanmar font — clean text that reflows beautifully on any screen size.</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9 18.5h6"/></svg></div>
+          <h3>PDF to Kindle KFX</h3>
+          <p>Exports Kindle KFX files ready to copy straight to your Kindle — no emailing, no extra conversion steps.</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M7 12h10"/></svg></div>
+          <h3>OCR for scanned pages</h3>
+          <p>Uses the Surya OCR model for scanned books. When a PDF already has a good text layer, PDFlah uses that text directly — faster and cleaner.</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg></div>
+          <h3>Myanmar &amp; English OCR</h3>
+          <p>On-device recognition tuned for Burmese script, alongside English — so mixed-language books convert correctly in one pass.</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><path d="M6 8.5h2M16 8.5h2M6 12h2M16 12h2"/></svg></div>
+          <h3>Fix mistakes side by side</h3>
+          <p>See the original page next to the converted text, so you can spot and correct OCR errors before you export.</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5L12 3Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+          <h3>Private &amp; offline</h3>
+          <p>Everything runs on your own machine. Your books are never uploaded to a server — conversion works with no connection at all.</p>
+        </article>
+      </div>
+    </section>
 
-  <h2 id="download">Download</h2>
-  <p class="small">Version 0.4.5</p>
-  <ul>
-    <li><b>macOS</b> (Apple Silicon, M1 or later, macOS 12+): <a href="downloads/PDFlah-0.4.5-macos-arm64.dmg">PDFlah-0.4.5-macos-arm64.dmg</a> (63 MB)</li>
-    <li><b>Windows</b> (Windows 10/11, 64-bit): <a href="downloads/PDFlah-0.4.5-windows-amd64-setup.exe">PDFlah-0.4.5-windows-amd64-setup.exe</a> (22 MB)</li>
-    <li><b>Linux</b> (Ubuntu 22.04 or newer):
-      <ul>
-        <li>x86_64 / amd64: <a href="downloads/pdflah_0.4.5_amd64.deb">.deb</a> (29 MB) · <a href="downloads/PDFlah-0.4.5-x86_64.AppImage">.AppImage</a> (42 MB)</li>
-        <li>ARM64 / aarch64: <a href="downloads/pdflah_0.4.5_arm64.deb">.deb</a> (21 MB) · <a href="downloads/PDFlah-0.4.5-aarch64.AppImage">.AppImage</a> (28 MB)</li>
-      </ul>
-    </li>
-  </ul>
-  <p class="small">16 GB RAM recommended (8 GB minimum). On first use the app downloads the OCR model once (about 840 MB). On Windows and Linux, a graphics card with Vulkan makes OCR much faster.</p>
+    <section aria-labelledby="how-title">
+      <h2 id="how-title">From PDF to e-reader in three steps</h2>
+      <p class="section-sub">No command lines, no web uploads — just open, convert, read.</p>
+      <div class="steps">
+        <div class="step"><span class="num" aria-hidden="true"></span><div><h3>Add your PDF</h3><p>Open any PDF book — born-digital or a raw scan.</p></div></div>
+        <div class="step"><span class="num" aria-hidden="true"></span><div><h3>PDFlah rebuilds the text</h3><p>It uses the embedded text when available, or OCRs each page on-device, and shows both side by side for review.</p></div></div>
+        <div class="step"><span class="num" aria-hidden="true"></span><div><h3>Export &amp; read</h3><p>Save as EPUB 3 for any reader or app, or Kindle KFX ready for your Kindle.</p></div></div>
+      </div>
+    </section>
 
-  <h2>Bug reports and feature requests</h2>
-  <ul>
-    <li><a href="https://pdflah.featurebase.app/?b=6b1a24a7563ff9874765fd99">Report a bug</a></li>
-    <li><a href="https://pdflah.featurebase.app/?b=6b1a23f967402f14188d6151">Request a feature</a></li>
-  </ul>
+    <section id="download" aria-labelledby="download-title">
+      <h2 id="download-title">Download PDFlah</h2>
+      <p class="section-sub">Version 0.4.5 · Free for macOS, Windows and Linux · No account needed</p>
+      <div class="dl-grid">
+        <article class="platform" data-platform="mac">
+          <span class="badge">Your system</span>
+          <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.54c-.03-2.89 2.36-4.27 2.47-4.34-1.35-1.97-3.44-2.24-4.18-2.27-1.78-.18-3.47 1.05-4.37 1.05-.9 0-2.29-1.02-3.77-1-1.94.03-3.72 1.13-4.72 2.86-2.01 3.49-.51 8.66 1.45 11.51.96 1.39 2.1 2.95 3.6 2.89 1.45-.06 2-.93 3.74-.93s2.24.93 3.77.9c1.56-.02 2.55-1.41 3.5-2.8 1.1-1.61 1.56-3.17 1.58-3.25-.03-.01-3.04-1.17-3.07-4.62ZM14.16 4.06c.8-.97 1.34-2.31 1.19-3.65-1.15.05-2.55.77-3.38 1.73-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63Z"/></svg>macOS</h3>
+          <p class="req">Apple Silicon (M1 or later) · macOS 12+</p>
+          <ul class="spec"><li><span class="k">Format</span><span class="v">.dmg</span></li><li><span class="k">Size</span><span class="v">63 MB</span></li><li><span class="k">Version</span><span class="v">0.4.5</span></li></ul>
+          <a class="btn btn-blue" href="downloads/PDFlah-0.4.5-macos-arm64.dmg" download>Download for macOS</a>
+        </article>
+        <article class="platform" data-platform="win">
+          <span class="badge">Your system</span>
+          <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.44 10.85 4.4v7.45H3V5.44Zm0 6.7h7.85v7.45L3 18.55v-6.41Zm16.13-6.34L12.4 4.65v7.2h6.73V5.8Zm0 6.64H12.4v7.2l6.73-1.15v-6.05Z"/></svg>Windows</h3>
+          <p class="req">Windows 10 / 11 · 64-bit</p>
+          <ul class="spec"><li><span class="k">Format</span><span class="v">.exe setup</span></li><li><span class="k">Size</span><span class="v">22 MB</span></li><li><span class="k">Version</span><span class="v">0.4.5</span></li></ul>
+          <a class="btn btn-blue" href="downloads/PDFlah-0.4.5-windows-amd64-setup.exe" download>Download for Windows</a>
+        </article>
+        <article class="platform" data-platform="linux">
+          <span class="badge">Your system</span>
+          <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 12 4l8 16"/><path d="M7.5 13.5h9"/></svg>Linux</h3>
+          <p class="req">Ubuntu 22.04 or newer · .deb or .AppImage</p>
+          <ul class="spec"><li><span class="k">Formats</span><span class="v">.deb · .AppImage</span></li><li><span class="k">Architectures</span><span class="v">x86_64 · ARM64</span></li><li><span class="k">Version</span><span class="v">0.4.5</span></li></ul>
+          <ul class="linux-links">
+            <li><span>Intel / AMD64 · <a href="downloads/PDFlah-0.4.5-x86_64.AppImage" download>.AppImage</a></span><span class="size">42 MB</span></li>
+            <li><span>Intel / AMD64 · <a href="downloads/pdflah_0.4.5_amd64.deb" download>.deb</a></span><span class="size">29 MB</span></li>
+            <li><span>ARM64 · <a href="downloads/PDFlah-0.4.5-aarch64.AppImage" download>.AppImage</a></span><span class="size">28 MB</span></li>
+            <li><span>ARM64 · <a href="downloads/pdflah_0.4.5_arm64.deb" download>.deb</a></span><span class="size">21 MB</span></li>
+          </ul>
+          <a class="btn btn-outline" href="downloads/PDFlah-0.4.5-x86_64.AppImage" download>Download for Linux (64-bit)</a>
+        </article>
+      </div>
+      <div class="note-box">
+        <p><strong>System requirements.</strong> 16 GB RAM recommended (8 GB minimum). On first use the app downloads the OCR model once (about 840 MB) — after that it works fully offline. On Windows and Linux, a graphics card with Vulkan makes OCR much faster.</p>
+      </div>
+      <details class="checksums">
+        <summary>Verify your download — SHA-256 checksums</summary>
+        <code>
+          2e8cd866f9d6769dfda69e795f8aa379dbc75dd8f7a6fbc41c1c7a20b78209b9&nbsp; PDFlah-0.4.5-macos-arm64.dmg<br>
+          4b2b2d5215df0d5559629a6e9e3f68ced9cfad859d1795b0e0edf6b999affeee&nbsp; PDFlah-0.4.5-windows-amd64-setup.exe<br>
+          c19505edc88c56e2abe61e8c0308536f201dffa43add96ff0cfc455decc205c8&nbsp; pdflah_0.4.5_amd64.deb<br>
+          d0f0ed6249b46bae103edbe0ea90b06b422547edb1ddf54c86a688eab7deddca&nbsp; PDFlah-0.4.5-x86_64.AppImage<br>
+          612f7508f5582c30c047780328070936943bc9b9db5238c9697a4bf039ab9321&nbsp; pdflah_0.4.5_arm64.deb<br>
+          0a117dbf931f068e100713fb3168b2fab3c819452949b1e7784012e2ad1c8a62&nbsp; PDFlah-0.4.5-aarch64.AppImage
+        </code>
+      </details>
+    </section>
 
-  <footer>
-    PDFlah
-    <p class="small">OCR models by <a href="https://huggingface.co/pndaza">pndaza</a>: <a href="https://huggingface.co/pndaza/surya-ocr-burmese-8bit-MLX">surya-ocr-burmese-8bit-MLX</a> · <a href="https://huggingface.co/pndaza/surya-ocr-burmese-8bit-GGUF">surya-ocr-burmese-8bit-GGUF</a></p>
-  </footer>
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <p class="section-sub">Quick answers about price, privacy, OCR and requirements.</p>
+      <div class="faq">
+        <details>
+          <summary>Is PDFlah free?</summary>
+          <p>Yes. PDFlah is free to download for macOS, Windows and Linux, with no account and no subscription.</p>
+        </details>
+        <details>
+          <summary>Does PDFlah work offline?</summary>
+          <p>Yes. Conversion and OCR run entirely on your computer — your books never leave your device. The only download is the OCR model, fetched once on first use (about 840&nbsp;MB).</p>
+        </details>
+        <details>
+          <summary>Which languages does the OCR support?</summary>
+          <p>Myanmar (Burmese) and English, using the Surya OCR model. If a PDF already has a good text layer, PDFlah uses that text directly instead of OCR.</p>
+        </details>
+        <details>
+          <summary>What are the system requirements?</summary>
+          <p>macOS 12 or later on Apple Silicon (M1 or newer), Windows 10 or 11 (64-bit), or Ubuntu 22.04 or newer on Linux. 16&nbsp;GB of RAM is recommended (8&nbsp;GB minimum). On Windows and Linux, a graphics card with Vulkan makes OCR much faster.</p>
+        </details>
+        <details>
+          <summary>Can I send the result to my Kindle?</summary>
+          <p>Yes. PDFlah exports Kindle KFX files that are ready to copy to your Kindle, as well as EPUB 3 files with a table of contents and page list for other e-readers and apps.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="cta" id="support">
+      <h2>Found a book PDFlah couldn’t convert?</h2>
+      <p>Tell us about it — bug reports and feature requests go straight to the developer.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="https://pdflah.featurebase.app/?b=6b1a24a7563ff9874765fd99" target="_blank" rel="noopener">Report a bug</a>
+        <a class="btn btn-ghost" href="https://pdflah.featurebase.app/?b=6b1a23f967402f14188d6151" target="_blank" rel="noopener">Request a feature</a>
+      </div>
+    </div>
+  </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="#support">Support</a>
+    </nav>
+    <p>OCR models by <a href="https://huggingface.co/pndaza" target="_blank" rel="noopener">pndaza</a>: <a href="https://huggingface.co/pndaza/surya-ocr-burmese-8bit-MLX" target="_blank" rel="noopener">surya-ocr-burmese-8bit-MLX</a> · <a href="https://huggingface.co/pndaza/surya-ocr-burmese-8bit-GGUF" target="_blank" rel="noopener">surya-ocr-burmese-8bit-GGUF</a></p>
+    <p>© <span id="year">2026</span> PDFlah · Made for Myanmar readers · <span lang="my">မြန်မာစာဖတ်သူများအတွက်</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  try{
+    var ua=(navigator.userAgent||"").toLowerCase(),p="";
+    if(/iphone|ipad|ipod/.test(ua)||/macintosh/.test(ua)&&navigator.maxTouchPoints>1)p="mac";
+    else if(/windows/.test(ua))p="win"; else if(/linux|android/.test(ua))p="linux"; else if(/mac/.test(ua))p="mac";
+    var d={
+      mac:{href:"downloads/PDFlah-0.4.5-macos-arm64.dmg",label:"Download for macOS",note:"Version 0.4.5 · For Apple Silicon (M1 or later) · 63 MB · macOS 12+"},
+      win:{href:"downloads/PDFlah-0.4.5-windows-amd64-setup.exe",label:"Download for Windows",note:"Version 0.4.5 · Windows 10/11 (64-bit) · 22 MB"},
+      linux:{href:"downloads/PDFlah-0.4.5-x86_64.AppImage",label:"Download for Linux",note:"Version 0.4.5 · 64-bit .AppImage · 42 MB · .deb and ARM64 builds below"}
+    }[p];
+    if(d){
+      var b=document.getElementById("os-download"); b.href=d.href; b.setAttribute("download","");
+      document.getElementById("os-label").textContent=d.label;
+      document.getElementById("os-note").textContent=d.note;
+      var c=document.querySelector('.platform[data-platform="'+p+'"]'); if(c)c.classList.add("mine");
+    }
+    document.getElementById("year").textContent=new Date().getFullYear();
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

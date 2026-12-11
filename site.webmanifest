@@ -1,0 +1,15 @@
+{
+  "name": "PDFlah — PDF to EPUB and Kindle KFX",
+  "short_name": "PDFlah",
+  "description": "Convert PDF books to EPUB 3 and Kindle KFX with on-device Myanmar and English OCR. Free and offline.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1e3aa8",
+  "theme_color": "#1e3aa8",
+  "icons": [
+    { "src": "icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
