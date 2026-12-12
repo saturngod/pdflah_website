@@ -1,14 +1,14 @@
 {
-  "version": "0.4.5",
-  "released": "2026-12-10",
+  "version": "0.4.6",
+  "released": "2026-12-12",
   "notes": "",
-  "notes_url": "https://pdflah.myanmars.app/",
+  "notes_url": "https://github.com/saturngod/pdflah_v2/releases/tag/v0.4.6",
   "platforms": {
-    "macos-aarch64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.4.5-macos-arm64.dmg" },
-    "windows-x86_64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.4.5-windows-amd64-setup.exe" },
-    "linux-x86_64-appimage": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.4.5-x86_64.AppImage" },
-    "linux-x86_64-deb": { "url": "https://pdflah.myanmars.app/downloads/pdflah_0.4.5_amd64.deb" },
-    "linux-aarch64-appimage": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.4.5-aarch64.AppImage" },
-    "linux-aarch64-deb": { "url": "https://pdflah.myanmars.app/downloads/pdflah_0.4.5_arm64.deb" }
+    "macos-aarch64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.4.6-macos-arm64.dmg", "sha256": "afb1a7fc636179ebff02767c6a0090786f9a54ab0c3137288799e00dfe2700d8", "size": 66933843 },
+    "windows-x86_64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.4.6-windows-amd64-setup.exe", "sha256": "ec9c8685a0e07f1eeaa3e7e0fc1f6b144a992837a933f71532dc42abe649633f", "size": 23573783 },
+    "linux-x86_64-appimage": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.4.6-x86_64.AppImage", "sha256": "dbde5e350aa043abe440c3ffdced43d6720d91b9a84c800ad9ecd4000601b96c", "size": 44734968 },
+    "linux-x86_64-deb": { "url": "https://pdflah.myanmars.app/downloads/pdflah_0.4.6_amd64.deb", "sha256": "6079338fc3a0eea180fc84aeba5353b7bb46403934830af4975740e18f6bd599", "size": 31124976 },
+    "linux-aarch64-appimage": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.4.6-aarch64.AppImage", "sha256": "67b62ac815b14c7038b6175d9efa86dd2c28839029c8adebbbb0dceb43d8bb09", "size": 29436424 },
+    "linux-aarch64-deb": { "url": "https://pdflah.myanmars.app/downloads/pdflah_0.4.6_arm64.deb", "sha256": "6dbcbe00874ef15febca5e6d6fd5b83486b1fc182d067e35a0c8c494207eb2aa", "size": 22187556 }
   }
 }
