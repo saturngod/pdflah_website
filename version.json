@@ -5,7 +5,7 @@
   "notes_url": "https://pdflah.myanmars.app/",
   "platforms": {
     "macos-aarch64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.5.7.dmg", "sha256": "1d6bdbd4f438654d3b31093caa3052cca460d16eecebe69b2d9742857408f43e", "size": 102462834 },
-    "windows-x86_64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.5.7-windows-amd64-setup.exe", "sha256": "2bdc2dd286cdc7bd5512f515a081566c4ecf79a5bb114a7a29a5ccc36549c512", "size": 632530 },
+    "windows-x86_64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.5.7-windows-amd64-setup.exe", "sha256": "4ac36d7df2fc5cb451fa611b607846ffcf17218845c5cd502e9a69da82bca3e8", "size": 24165019 },
     "linux-x86_64-appimage": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.5.7-x86_64.AppImage", "sha256": "afe222187afa4fc38676064b14e08cc32490faf0d0931767edffbbd99d54c733", "size": 46930424 },
     "linux-x86_64-deb": { "url": "https://pdflah.myanmars.app/downloads/pdflah_0.5.7_amd64.deb", "sha256": "ea5185af63610ae60e767ffa060ab3b5b0f1d6b44cb7e3972c6203e1fc68b870", "size": 33103714 }
   }
