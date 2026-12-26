@@ -32,12 +32,12 @@
 <meta name="twitter:image:alt" content="PDFlah — turn PDF books into EPUB and Kindle KFX, with Myanmar OCR">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","@id":"https://pdflah.myanmars.app/#app","name":"PDFlah","url":"https://pdflah.myanmars.app/","description":"Desktop app that converts PDF books to EPUB 3 and Kindle KFX, with on-device Surya OCR for Myanmar and English.","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 12+ (Intel), Windows 10/11, Linux (Ubuntu 22.04+)","softwareVersion":"0.6.0","datePublished":"2026-12-25","image":"https://pdflah.myanmars.app/og-image.jpg","inLanguage":["en","my"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://pdflah.myanmars.app/#download"},"downloadUrl":"https://pdflah.myanmars.app/downloads/PDFlah-0.6.0-macos-intel.dmg"},
+{"@type":"SoftwareApplication","@id":"https://pdflah.myanmars.app/#app","name":"PDFlah","url":"https://pdflah.myanmars.app/","description":"Desktop app that converts PDF books to EPUB 3 and Kindle KFX, with on-device Surya OCR for Myanmar and English.","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 12+ (Apple Silicon, Intel), Windows 10/11, Linux (Ubuntu 22.04+)","softwareVersion":"0.6.0","datePublished":"2026-12-25","image":"https://pdflah.myanmars.app/og-image.jpg","inLanguage":["en","my"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://pdflah.myanmars.app/#download"},"downloadUrl":"https://pdflah.myanmars.app/downloads/PDFlah-0.6.0.dmg"},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is PDFlah free?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDFlah is free to download for macOS, Windows and Linux, with no account and no subscription."}},
 {"@type":"Question","name":"Does PDFlah work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Conversion and OCR run entirely on your computer. Your books never leave your device. The only download is the OCR model, fetched once on first use (about 840 MB)."}},
 {"@type":"Question","name":"Which languages does the OCR support?","acceptedAnswer":{"@type":"Answer","text":"Myanmar (Burmese) and English, using the Surya OCR model. If a PDF already has a good text layer, PDFlah uses that text directly instead of OCR."}},
-{"@type":"Question","name":"What are the system requirements?","acceptedAnswer":{"@type":"Answer","text":"macOS 12 or later on an Intel Mac, Windows 10 or 11 (64-bit), or Ubuntu 22.04 or newer on Linux. 16 GB of RAM is recommended (8 GB minimum). On Windows and Linux, a graphics card with Vulkan makes OCR much faster."}},
+{"@type":"Question","name":"What are the system requirements?","acceptedAnswer":{"@type":"Answer","text":"macOS 12 or later on Apple Silicon or Intel Macs, Windows 10 or 11 (64-bit), or Ubuntu 22.04 or newer on Linux. 16 GB of RAM is recommended (8 GB minimum). On Windows and Linux, a graphics card with Vulkan makes OCR much faster."}},
 {"@type":"Question","name":"Can I send the result to my Kindle?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDFlah exports Kindle KFX files that are ready to copy to your Kindle, as well as EPUB 3 files with a table of contents and page list for other e-readers and apps."}}
 ]}]}
 </script>
@@ -285,7 +285,7 @@ footer p{margin:0;max-width:44em}
             <li><span>Apple Silicon (M1/M2/M3/M4) · <a href="downloads/PDFlah-0.6.0.dmg" download>.dmg</a></span><span class="size">98 MB</span></li>
             <li><span>Intel Mac · <a href="downloads/PDFlah-0.6.0-macos-intel.dmg" download>.dmg</a></span><span class="size">25 MB</span></li>
           </ul>
-          <a class="btn btn-blue" href="downloads/PDFlah-0.6.0-macos-intel.dmg" download>Download for Intel Mac</a>
+          <a class="btn btn-blue" href="downloads/PDFlah-0.6.0.dmg" download>Download for Apple Silicon Mac</a>
         </article>
         <article class="platform" data-platform="win">
           <span class="badge">Your system</span>
@@ -339,7 +339,7 @@ footer p{margin:0;max-width:44em}
         </details>
         <details>
           <summary>What are the system requirements?</summary>
-          <p>macOS 12 or later on an Intel Mac, Windows 10 or 11 (64-bit), or Ubuntu 22.04 or newer on Linux. 16&nbsp;GB of RAM is recommended (8&nbsp;GB minimum). On Windows and Linux, a graphics card with Vulkan makes OCR much faster.</p>
+          <p>macOS 12 or later on Apple Silicon or Intel Macs, Windows 10 or 11 (64-bit), or Ubuntu 22.04 or newer on Linux. 16&nbsp;GB of RAM is recommended (8&nbsp;GB minimum). On Windows and Linux, a graphics card with Vulkan makes OCR much faster.</p>
         </details>
         <details>
           <summary>Can I send the result to my Kindle?</summary>
@@ -379,7 +379,7 @@ footer p{margin:0;max-width:44em}
     if(/iphone|ipad|ipod/.test(ua)||/macintosh/.test(ua)&&navigator.maxTouchPoints>1)p="mac";
     else if(/windows/.test(ua))p="win"; else if(/linux|android/.test(ua))p="linux"; else if(/mac/.test(ua))p="mac";
     var d={
-      mac:{href:"downloads/PDFlah-0.6.0-macos-intel.dmg",label:"Download for Intel Mac",note:"Version 0.6.0 · For Intel Macs · 25 MB · macOS 12+"},
+      mac:{href:"downloads/PDFlah-0.6.0.dmg",label:"Download for Mac (Apple Silicon)",note:"Version 0.6.0 · For Apple Silicon Macs · 98 MB · macOS 12+ · Intel version below"},
       win:{href:"downloads/PDFlah-0.6.0-windows-amd64-setup.exe",label:"Download for Windows",note:"Version 0.6.0 · Windows 10/11 (64-bit) · 23 MB"},
       linux:{href:"downloads/PDFlah-0.6.0-x86_64.AppImage",label:"Download for Linux",note:"Version 0.6.0 · 64-bit .AppImage · 45 MB · .deb also available below"}
     }[p];
