@@ -1,13 +1,13 @@
 {
-  "version": "0.6.1",
-  "released": "2026-12-26",
+  "version": "0.6.3",
+  "released": "2026-12-29",
   "notes": "",
   "notes_url": "https://pdflah.myanmars.app/",
   "platforms": {
-    "macos-x86_64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.6.1-macos-intel.dmg", "sha256": "e697b9cc751cdab72e91ecd2e9d5e5507577a4af33521819be64e38bf453b7cf", "size": 19395940 },
-    "macos-arm64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.6.1.dmg", "sha256": "a6a6deaba9cd3898f8bc3f6ed6a58411d4343e6232dd0829d27694f1c1a2a2d3", "size": 50365827 },
-    "windows-x86_64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.6.1-windows-amd64-setup.exe", "sha256": "bd3a46d3f9832b7b4b1a0571a308c79108123256c022b80bb0e941f6b781affd", "size": 24243487 },
-    "linux-x86_64-appimage": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.6.1-x86_64.AppImage", "sha256": "54d0768f87fe3cd0919e927aa374b2bcf0cf35130884ff763a705c79260eda61", "size": 47028728 },
-    "linux-x86_64-deb": { "url": "https://pdflah.myanmars.app/downloads/pdflah_0.6.1_amd64.deb", "sha256": "ca45df93d9d5b515011b1d4a6c1acd25927dbf12e59935ab2dd610250abb3f23", "size": 33370574 }
+    "macos-x86_64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.6.3-macos-intel.dmg", "sha256": "cf28dbb7978ed80ca4069907ad6b75a388e4af963c9d4950f71cf4b47278eaeb", "size": 19480544 },
+    "macos-arm64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.6.3.dmg", "sha256": "ef30535c9c7d724ad00801c9b4ad25f768d86afb54df685b45c2bd2627f7d076", "size": 50504386 },
+    "windows-x86_64": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.6.3-windows-amd64-setup.exe", "sha256": "ce826adc149cb222273c849d03f182bb25c7eb3b8e4463bd8e94ca5aef77aff5", "size": 24276530 },
+    "linux-x86_64-appimage": { "url": "https://pdflah.myanmars.app/downloads/PDFlah-0.6.3-x86_64.AppImage", "sha256": "c6ef6318b385190e65ec2793512140af0a800eb6fe1e022d922e7e2f0f757f99", "size": 47032824 },
+    "linux-x86_64-deb": { "url": "https://pdflah.myanmars.app/downloads/pdflah_0.6.3_amd64.deb", "sha256": "4fcd2f369735ca14a6823173b5feaa36d1e4ad0f977a3cf7fdef4b4ba5efe814", "size": 33265752 }
   }
 }
